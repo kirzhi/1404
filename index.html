@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id" manifest="cache.appcache">
+<head>
+<meta charset="utf-8">
+<title>WEBKIT HOST PS4 HEN KIRZHI GAMES (10.01 - 14.04)</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{
+  height:100vh;
+  width:100vw;
+  background-color:#090d16;
+  background-image:url('bg.jpg');
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+  color:#fff;
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow:hidden;
+  position:relative;
+}
+.judul-kiri{
+  position:absolute;
+  top:30px;
+  left:40px;
+  text-align:left;
+  line-height:1.1;
+  z-index:10;
+}
+.judul-atas{
+  display:block;
+  font-size:36px;
+  font-weight:800;
+  color:#ffcc00;
+  text-shadow:2px 2px 6px #000000;
+}
+.judul-bawah{
+  display:block;
+  font-size:36px;
+  font-weight:800;
+  color:#00e5ff;
+  text-shadow:2px 2px 6px #000000;
+}
+.support-kanan{
+  position:absolute;
+  top:35px;
+  right:40px;
+  font-size:18px;
+  font-weight:bold;
+  color:#00e5ff;
+  text-shadow:2px 2px 4px #000000;
+  z-index:10;
+}
+.support-kanan a{
+  color:#ff1744;
+  text-decoration:none;
+  background:rgba(0,0,0,0.65);
+  padding:6px 12px;
+  border-radius:6px;
+  border:1px solid #ff1744;
+}
+#w{
+  position:absolute;
+  bottom:65px;
+  left:50%;
+  transform:translateX(-50%);
+  width:90%;
+  max-width:540px;
+  padding:16px 22px;
+  background:rgba(9,13,22,0.82);
+  border:1px solid rgba(0,229,255,0.35);
+  border-radius:12px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.75);
+  z-index:5;
+}
+.brand{
+  font-size:13px;
+  font-weight:bold;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:#00e5ff;
+  margin-bottom:10px;
+  text-align:center;
+}
+hr{border:none;border-top:1px solid rgba(255,255,255,0.12);margin:10px 0}
+.row{
+  display:flex;
+  justify-content:space-between;
+  min-height:22px;
+  align-items:baseline;
+  gap:8px;
+  font-size:14px;
+}
+.lbl{color:#94a3b8;white-space:nowrap;min-width:85px}
+.val{text-align:right;word-break:break-all;font-weight:bold}
+.ok{color:#00e676}
+.warn{color:#ffcc00}
+.err{color:#ff5252}
+.dim{color:#64748b}
+#picker{margin-top:14px;display:none}
+.ptitle{
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:#ffcc00;
+  margin-bottom:10px;
+  text-align:center;
+}
+.btns{display:flex;gap:12px}
+.btn{
+  flex:1;
+  padding:12px 0;
+  background:#00e5ff;
+  color:#090d16;
+  border:none;
+  border-radius:6px;
+  font-weight:800;
+  font-size:14px;
+  cursor:pointer;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  text-align:center;
+}
+.btn:hover:not(:disabled){background:#33ebff}
+.btn.ghost{
+  background:rgba(255,255,255,0.08);
+  color:#fff;
+  border:1px solid rgba(255,255,255,0.3);
+}
+.btn.ghost:hover:not(:disabled){border-color:#00e5ff;color:#00e5ff}
+.btn:focus:not(:disabled), .btn.ghost:focus:not(:disabled){
+  outline:3px solid #ffcc00;
+  outline-offset:2px;
+}
+.btn:disabled{
+  background:#1a1a1a;
+  color:#555;
+  border-color:#1a1a1a;
+  cursor:not-allowed;
+}
+#note{margin-top:8px;font-size:11px;color:#94a3b8;text-align:center;}
+.kredit-bawah{
+  position:absolute;
+  bottom:20px;
+  width:100%;
+  text-align:center;
+  font-size:14px;
+  color:#b0bec5;
+  text-shadow:1px 1px 4px #000000;
+  z-index:10;
+}
+.kredit-bawah a{
+  color:#00e5ff;
+  text-decoration:none;
+  margin:0 8px;
+  font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="judul-kiri">
+  <span class="judul-atas">WEBKIT HOST PS4 HEN</span>
+  <span class="judul-bawah">KIRZHI GAMES</span>
+</div>
+
+<div class="support-kanan">
+  SUBSCRIBE: <a href="https://youtube.com" target="_blank">KIRZHI GAMES YOUTUBE</a>
+</div>
+
+<div id="w">
+  <div class="brand">PS4 FW 10.01 - 14.04 AUTO HOST</div>
+  <div class="row"><span class="lbl">Firmware</span><span class="val" id="v-fw">mendeteksi...</span></div>
+  <div class="row"><span class="lbl">Dukungan</span><span class="val" id="v-sup">&mdash;</span></div>
+  <div class="row"><span class="lbl">Status</span><span class="val" id="v-st">mendeteksi firmware...</span></div>
+  <div class="row"><span class="lbl">Cache Offline</span><span class="val" id="v-cache">&mdash;</span></div>
+  <hr>
+  <div id="picker">
+    <div class="ptitle" id="picker-title">Siap</div>
+    <div class="btns" id="btn-container"></div>
+  </div>
+  <div id="note"></div>
+</div>
+
+<div class="kredit-bawah">
+  SPECIAL THANKS :<a href="https://github.com" target="_blank">GamerReady</a><a href="https://twitter.com" target="_blank">@_AlAzif</a>ChendoChap<a href="https://x.com_" target="_blank">@Kameleonre_</a>SiSTR0 ufm42
+</div>
+
+<script>
+(function () {
+    function $(id) { return document.getElementById(id); }
+    function set(id, txt, cls) {
+        var e = $(id);
+        if (e) {
+            e.textContent = txt;
+            e.className = "val" + (cls ? " " + cls : "");
+        }
+    }
+    function setState(t, c) {
+        var cls = c === "warn" ? "warn" : c === "bad" ? "err" : c === "ok" ? "ok" : "";
+        set("v-st", t, cls);
+    }
+    function setCache(t, ok) {
+        set("v-cache", t, ok ? "ok" : "dim");
+    }
+
+    var params = new URLSearchParams(location.search);
+    var SUPPORTED = {
+        1001: 1, 1100: 1, 1150: 1, 1152: 1, 1200: 1, 1202: 1,
+        1250: 1, 1252: 1,
+        1300: 1, 1302: 1, 1304: 1, 1350: 1, 1352: 1, 1400: 1, 1402: 1, 1404: 1,
+    };
+
+    var key = null, fwnum = null;
+    var m = /PlayStation\s+4[\/ ](\d+)\.(\d+)/.exec(navigator.userAgent);
+    if (m) {
+        var ms = parseInt(m[2], 16).toString(16);
+        if (ms.length < 2) ms = "0" + ms;
+        key = m[1] + "." + ms;
+        fwnum = parseInt(m[1], 10) * 100 + parseInt(ms, 10);
+    }
+
+    var forced = params.get("force") === "1";
+    var supported = forced || (fwnum !== null && SUPPORTED[fwnum] === 1);
+
+    set("v-fw", key || "Bukan PS4 (FW 10.01 - 14.04)", key ? "ok" : "err");
+    set("v-sup", supported ? "Didukung" : "Tidak Didukung", supported ? "ok" : "err");
+
+    function go(payload) {
+        setState("Memuat Jailbreak...", "warn");
+        var options = new URLSearchParams(location.search || location.hash.slice(1));
+        if (payload) options.set("payload", payload);
+        var query = options.toString();
+        location.replace("load.html" + (query ? "#" + query : ""));
+    }
+
+    function showPicker(isSupported) {
+        var picker = $("picker");
+        var container = $("btn-container");
+        var ptitle = $("picker-title");
+
+        picker.style.display = "block";
+        container.innerHTML = "";
+
+        if (!isSupported) {
+            setState("Firmware Tidak Didukung", "err");
+            ptitle.textContent = "Tidak Didukung (" + (key || "PC/Lainnya") + ")";
+
+            var btn = document.createElement("button");
+            btn.className = "btn ghost";
+            btn.textContent = "Tetap Jalankan";
+            btn.onclick = function () { go(); };
+            container.appendChild(btn);
+            btn.focus();
+        } else {
+            setState("Siap", "ok");
+            ptitle.textContent = "Pilih Payload (Tekan X pada Stik)";
+
+            var btnGH = document.createElement("button");
+            btnGH.className = "btn";
+            btnGH.textContent = "GoldHEN";
+            btnGH.setAttribute("tabindex", "1");
+            btnGH.onclick = function () { go("goldhen"); };
+
+            var btnHen = document.createElement("button");
+            btnHen.className = "btn ghost";
+            btnHen.textContent = "HEN";
+            btnHen.setAttribute("tabindex", "2");
+            btnHen.onclick = function () { go("hen"); };
+
+            container.appendChild(btnGH);
+            container.appendChild(btnHen);
+            btnGH.focus();
+
+            var note = $("note");
+            if (note) { note.textContent = ""; }
+
+            function handleNav(e) {
+                var focused = document.activeElement;
+                if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+                    e.preventDefault();
+                    if (focused === btnGH && !btnHen.disabled) { btnHen.focus(); }
+                } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+                    e.preventDefault();
+                    if (focused === btnHen && !btnGH.disabled) { btnGH.focus(); }
+                }
+            }
+
+            btnGH.addEventListener("keydown", handleNav);
+            btnHen.addEventListener("keydown", handleNav);
+        }
+    }
+
+    function promptReload() {
+        setState("Pembaruan Siap", "warn");
+        var picker = $("picker");
+        var container = $("btn-container");
+        var ptitle = $("picker-title");
+
+        picker.style.display = "block";
+        ptitle.textContent = "Cache Diperbarui";
+        container.innerHTML = "";
+
+        var btn = document.createElement("button");
+        btn.className = "btn";
+        btn.textContent = "Muat Ulang Halaman";
+        btn.onclick = function () { location.reload(); };
+        container.appendChild(btn);
+        btn.focus();
+    }
+
+    var ac = window.applicationCache;
+
+    function cacheReady() {
+        setCache("tersimpan -- siap offline", true);
+        showPicker(supported);
+    }
+    function cacheError() {
+        if (ac.status === ac.IDLE) return cacheReady();
+        setCache("cache gagal -- hubungkan internet & muat ulang", false);
+        showPicker(supported);
+    }
+    function cacheUpdated() {
+        try { ac.swapCache(); } catch (e) {}
+        setCache("pembaruan diunduh", true);
+        promptReload();
+    }
+    function cacheDownloading() {
+        setCache("memasang cache offline...", false);
+        $("picker").style.display = "none";
+    }
+
+    if (!ac) {
+        setCache("cache offline tidak didukung", false);
+        showPicker(supported);
+    } else {
+        ac.addEventListener("downloading", cacheDownloading, false);
+        ac.addEventListener("progress", function (e) {
+if (e && e.total) setCache("memasang cache " + Math.round(e.loaded / e.total * 100) + "%", false);
+}, false);
+ac.addEventListener("cached",      cacheReady,    false);
+ac.addEventListener("noupdate",    cacheReady,    false);
+ac.addEventListener("updateready", cacheUpdated,  false);
+ac.addEventListener("error",       cacheError,    false);
+ac.addEventListener("obsolete",    cacheError,    false);
+if      (ac.status === ac.UPDATEREADY)  cacheUpdated();
+else if (ac.status === ac.IDLE)         cacheReady();
+else if (ac.status === ac.DOWNLOADING)  cacheDownloading();
+else if (!navigator.onLine || ac.status === ac.OBSOLETE) cacheError();
+else setCache("memeriksa cache...", false);
+}
+})();
+</script>
+</body>
+</html>

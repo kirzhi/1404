@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="id" manifest="cache.appcache">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>WEBKIT HOST PS4 HEN KIRZHI GAMES</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  height: 100vh;
+  width: 100vw;
+  background-color: #090d16;
+  background-image: url('bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: #fff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+  position: relative;
+}
+.judul-kiri {
+  position: absolute;
+  top: 30px;
+  left: 40px;
+  text-align: left;
+  line-height: 1.1;
+  z-index: 10;
+}
+.judul-atas {
+  display: block;
+  font-size: 36px;
+  font-weight: 800;
+  color: #ffcc00;
+  text-shadow: 2px 2px 6px #000000;
+}
+.judul-bawah {
+  display: block;
+  font-size: 36px;
+  font-weight: 800;
+  color: #00e5ff;
+  text-shadow: 2px 2px 6px #000000;
+}
+.support-kanan {
+  position: absolute;
+  top: 35px;
+  right: 40px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #00e5ff;
+  text-shadow: 2px 2px 4px #000000;
+  z-index: 10;
+}
+.support-kanan a {
+  color: #ff1744;
+  text-decoration: none;
+  background: rgba(0, 0, 0, 0.65);
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #ff1744;
+}
+#spin-box {
+  position: fixed;
+  bottom: 110px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  z-index: 5;
+}
+#spin {
+  width: 44px;
+  height: 44px;
+  border: 4px solid rgba(0, 229, 255, 0.25);
+  border-top-color: #00e5ff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+#spin-text {
+  font-size: 20px;
+  font-weight: bold;
+  color: #ffffff;
+  letter-spacing: 1px;
+  text-shadow: 2px 2px 6px #000000;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+#msg {
+  position: fixed;
+  bottom: 115px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 650px;
+  background: rgba(9, 13, 22, 0.85);
+  border: 1px solid #ff5252;
+  padding: 14px 20px;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: #ff5252;
+  text-shadow: 1px 1px 4px #000000;
+  display: none;
+  z-index: 6;
+}
+#success {
+  position: fixed;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  background: rgba(9, 13, 22, 0.85);
+  border: 1px solid #00e676;
+  padding: 16px 32px;
+  border-radius: 12px;
+  z-index: 6;
+}
+#success-check {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #00e676;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+#success-check svg {
+  width: 30px;
+  height: 30px;
+  stroke: #090d16;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+#success-check svg polyline {
+  stroke-dasharray: 50;
+  stroke-dashoffset: 50;
+  animation: drawCheck 0.35s ease 0.3s forwards;
+}
+#success-label {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #00e676;
+  animation: fadeUp 0.4s ease 0.2s both;
+}
+#success-sub {
+  font-size: 13px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #e2e8f0;
+  animation: fadeUp 0.4s ease 0.35s both;
+}
+@keyframes popIn {
+  0%   { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes drawCheck {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes fadeUp {
+  0%   { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+#wrap { padding: 0; }
+#state, #out { display: none; }
+body.done  #spin-box,
+body.fail  #spin-box  { display: none; }
+body.done  #success { display: flex; }
+body.fail  #msg     { display: block; }
+body.log   #spin-box,
+body.log   #msg,
+body.log   #success { display: none; }
+body.log   #wrap    {
+  position: fixed;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 850px;
+  z-index: 6;
+}
+body.log   #state   { display: block; font-size: 16px; font-weight: bold; margin-bottom: 8px; color: #ffcc00; text-shadow: 1px 1px 3px #000; }
+body.log   #out     { display: block; white-space: pre-wrap; font: 12px/1.5 "Courier New", Courier, monospace; background: rgba(9, 13, 22, 0.88); border: 1px solid rgba(0, 229, 255, 0.3); border-radius: 8px; padding: 12px; height: 180px; overflow: auto; }
+.ok   { color: #00e676; }
+.bad  { color: #ff5252; }
+.warn { color: #ffcc00; }
+code  { color: #fff; background: #222; padding: 2px 4px; }
+.kredit-bawah {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  text-align: center;
+  font-size: 14px;
+  color: #b0bec5;
+  text-shadow: 1px 1px 4px #000000;
+  z-index: 10;
+}
+.kredit-bawah a {
+  color: #00e5ff;
+  text-decoration: none;
+  margin: 0 8px;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<div class="judul-kiri">
+  <span class="judul-atas">WEBKIT HOST PS4 HEN</span>
+  <span class="judul-bawah">KIRZHI GAMES</span>
+</div>
+
+<div class="support-kanan">
+  SUBSCRIBE: <a href="https://www.youtube.com/@KirZhi_Games" target="_blank">KIRZHI GAMES YOUTUBE</a>
+</div>
+
+<div id="spin-box">
+  <div id="spin"></div>
+  <div id="spin-text">MEMUAT EKSPLOIT... MOHON TUNGGU</div>
+</div>
+
+<div id="msg">GAGAL! SILAKAN RESTART PS4 ANDA</div>
+
+<div id="success">
+  <div id="success-check">
+    <svg viewBox="0 0 24 24">
+      <polyline points="4,13 9,18 20,7" />
+    </svg>
+  </div>
+  <div id="success-label">JAILBREAK BERHASIL!</div>
+  <div id="success-sub">SILAKAN TUTUP BROWSER SEKARANG</div>
+</div>
+
+<div id="wrap"><div id="state"></div><div id="out"></div></div>
+
+<div class="kredit-bawah">
+  SPECIAL THANKS :<a href="https://github.com/GamerReady" target="_blank">GamerReady</a><a href="https://twitter.com/_AlAzif" target="_blank">@_AlAzif</a>ChendoChap<a href="https://x.com/Kameleonre_" target="_blank">@Kameleonre_</a>SiSTR0 ufm42
+</div>
+
+<script>
+var rawQuery = location.search || location.hash.slice(1);
+var urlParams = new URLSearchParams(rawQuery);
+var payload = urlParams.get("payload");
+if (payload === "hen" || payload === "goldhen") window.selectedPayload = payload;
+
+var fwMatch = /PlayStation\s+4[\/ ](\d+)\.(\d+)/.exec(navigator.userAgent);
+if (fwMatch) {
+  var fwMinor = parseInt(fwMatch[2], 16).toString(16);
+  if (fwMinor.length < 2) fwMinor = "0" + fwMinor;
+  if (fwMatch[1] + "." + fwMinor === "14.04") {
+    var origParams = new URLSearchParams(rawQuery);
+    origParams.delete("webhook");
+    origParams.delete("webhook_ck");
+    var origQs = origParams.toString();
+    var origUrl = location.pathname + (origQs ? ((location.search ? "?" : "#") + origQs) : "");
+
+    var q1404 = new URLSearchParams(rawQuery);
+    q1404.delete("webhook");
+    q1404.delete("webhook_ck");
+    if (!q1404.has("h1")) q1404.set("h1", "1");
+    if (!q1404.has("repl")) q1404.set("repl", "1");
+    if (!q1404.has("verbose")) q1404.set("verbose", "1");
+    if (!q1404.has("slots")) q1404.set("slots", "5000000");
+    if (!q1404.has("primattempts")) q1404.set("primattempts", "3");
+    var qs1404 = q1404.toString();
+    window.__gr1404Query = qs1404;
+    try {
+      history.replaceState(
+        null,
+        "",
+        location.pathname + (location.search ? "?" : "#") + qs1404
+      );
+    } catch (e) {
+      window.__gr1404ReplaceErr = String((e && e.message) || e);
+    }
+    if (location.search.indexOf("slots=") < 0 && location.hash.indexOf("slots=") < 0) {
+      try { location.hash = qs1404; } catch (e) {}
+    }
+    window.__cleanBar = function () {
+      try { history.replaceState(null, "", origUrl); } catch (e) {}
+    };
+  }
+}
+
+function loaderError() {
+  document.body.className = "fail";
+  document.getElementById("msg").textContent = "File loader tidak ditemukan. Hubungkan Wi-Fi dan muat ulang index.html untuk menyegarkan cache.";
+}
+</script>
+<script type="module" src="./js/jb.js" onerror="loaderError()"></script>
+</body>
+</html>
