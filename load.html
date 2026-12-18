@@ -366,22 +366,21 @@ try { history.replaceState(null, "", origUrl); } catch (e) {}
 }
 }
 function loaderError() {
-document.body.className = "fail";
-var m = grT("loader_error");
-document.getElementById("msg").textContent = m;
-if (typeof window.__grSendWebhook === "function") {
-try {
-window.__grSendWebhook(
-"PS4 14.04 | FAIL | loaderError (./js/jb.js failed to load)",
-"UA: " + navigator.userAgent + "\nError: " + m,
-"ps4-1404-loader-error.txt",
-false
-);
-} catch (e) {}
+  document.body.className = "fail";
+  var m = grT("loader_error");
+  document.getElementById("msg").textContent = m;
+  if (typeof window.__grSendWebhook === "function") {
+    try {
+      window.__grSendWebhook(
+        "PS4 14.04 | FAIL | loaderError (./js/jb.js failed to load)",
+        "UA: " + navigator.userAgent + "\nError: " + m,
+        "ps4-1404-loader-error.txt",
+        false
+      );
+    } catch (e) {}
+  }
 }
-}
-   grApply();
-})();
 </script>
+<script type="module" src="./js/jb.js" onerror="loaderError()"></script>
 </body>
 </html>
