@@ -1,0 +1,438 @@
+﻿<!DOCTYPE html>
+<html lang="id" manifest="cache.appcache">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070a10">
+<title>WEBKIT HOST PS4 HEN - KIRZHI GAMES</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #070a10 url('bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Lapisan gelap tipis agar teks tetap tajam terbaca */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(5, 8, 15, 0.15) 35%, rgba(5, 8, 15, 0.72) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 26px 36px 20px;
+  }
+  /* Header Kiri & Kanan Atas */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+  }
+  .brand-left h1 {
+    font-size: 24px;
+    font-weight: 800;
+    color: #ffd83b;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.85);
+    line-height: 1.2;
+  }
+  .brand-left p {
+    font-size: 22px;
+    font-weight: 800;
+    color: #00e5ff;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.85);
+    line-height: 1.2;
+  }
+  .yt-badge {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(10, 14, 22, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    overflow: hidden;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+  }
+  .yt-badge span.sub {
+    padding: 6px 10px;
+    color: #e0e6ed;
+  }
+  .yt-badge span.chan {
+    padding: 6px 12px;
+    background: #e61919;
+    color: #ffffff;
+  }
+
+  /* Area Tengah Bawah (Kontrol Minimalis) */
+  .center-bottom {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    padding-bottom: 10px;
+  }
+  .control-box {
+    background: rgba(10, 15, 25, 0.78);
+    border: 1px solid rgba(0, 229, 255, 0.35);
+    border-radius: 10px;
+    padding: 14px 24px;
+    margin-bottom: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.75);
+    min-width: 360px;
+    max-width: 520px;
+  }
+  .status-line {
+    font-size: 13px;
+    font-weight: 600;
+    color: #b8c7d9;
+    letter-spacing: 0.3px;
+  }
+  .status-line b { color: #00e5ff; }
+  .status-line .warn { color: #ffd83b; }
+  .status-line .ok { color: #5dff8f; }
+  .status-line .err { color: #ff6b6b; }
+
+  /* Pilihan Model PS4 (Wajib untuk 14.04 Pro DMEM) */
+  .model-row {
+    display: none;
+    margin-top: 10px;
+  }
+  .model-row.visible { display: block; }
+  .model-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #ffd83b;
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+  .model-choices {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+  }
+  .model-choice {
+    padding: 7px 18px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 5px;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-transform: uppercase;
+  }
+  .model-choice[aria-pressed="true"], .model-choice:focus {
+    background: #00e5ff;
+    color: #050a12;
+    border-color: #00e5ff;
+    outline: none;
+  }
+  .pro-note {
+    display: none;
+    margin-top: 8px;
+    font-size: 11px;
+    color: #ffd83b;
+    line-height: 1.4;
+  }
+  .pro-note.visible { display: block; }
+
+  /* Tombol Darurat (Hanya muncul jika FW tidak didukung) */
+  #picker { display: none; margin-top: 10px; }
+  .btns {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+  }
+  .btn {
+    padding: 11px 28px;
+    border-radius: 6px;
+    border: 2px solid #00e5ff;
+    background: linear-gradient(180deg, #00e5ff, #0099cc);
+    color: #040911;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .btn:focus, .btn:hover:not(:disabled) {
+    background: #ffd83b;
+    border-color: #ffd83b;
+    color: #05080f;
+    outline: none;
+    transform: scale(1.03);
+  }
+  .btn.ghost {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.4);
+    color: #ffffff;
+  }
+
+  /* Teks Utama Bawah & Kredit */
+  .fw-banner {
+    font-size: 24px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.95);
+    margin-bottom: 10px;
+  }
+  .credits {
+    font-size: 11px;
+    color: #cfd8e3;
+    letter-spacing: 0.4px;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.95);
+  }
+  .credits b { color: #ffffff; }
+  .credits span { color: #00e5ff; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="overlay">
+  <!-- POJOK KIRI & KANAN ATAS -->
+  <div class="top-bar">
+    <div class="brand-left">
+      <h1>WEBKIT HOST PS4 HEN</h1>
+      <p>KIRZHI GAMES</p>
+    </div>
+    <div class="yt-badge">
+      <span class="sub">SUBSCRIBE:</span>
+      <span class="chan">KIRZHI GAMES YOUTUBE</span>
+    </div>
+  </div>
+
+  <!-- TENGAH BAWAH -->
+  <div class="center-bottom">
+    <div class="control-box">
+      <div class="status-line">
+        FW: <b id="v-fw">Mendeteksi...</b> &nbsp;|&nbsp;
+        Status: <span id="v-st">Memeriksa sistem...</span> &nbsp;|&nbsp;
+        Cache: <span id="v-cache">—</span>
+      </div>
+
+      <!-- Pilih Model PS4 (Hanya tampil sekali di 14.04 sebelum tersimpan) -->
+      <div class="model-row" id="model-row">
+        <div class="model-label">Pilih Tipe PS4 Anda (Otomatis Lanjut) :</div>
+        <div class="model-choices" id="model-choices">
+          <button class="model-choice" type="button" data-model="fat" aria-pressed="false">PS4 Fat</button>
+          <button class="model-choice" type="button" data-model="slim" aria-pressed="false">PS4 Slim</button>
+          <button class="model-choice" type="button" data-model="pro" aria-pressed="false">PS4 Pro</button>
+        </div>
+        <div class="pro-note" id="pro-dmem-card">
+          Mode PS4 Pro 14.04 (DMEM): Pastikan baru restart PS4 &amp; tidak ada game/aplikasi terbuka.
+        </div>
+      </div>
+
+      <div id="picker">
+        <div class="btns" id="btn-container"></div>
+      </div>
+    </div>
+
+    <div class="fw-banner">KHUSUS FIRMWARE 10.01 SAMPAI 14.04</div>
+    <div class="credits">
+      <b>SPECIAL THANKS :</b> <span>B33</span> &nbsp; <span>Gamerz56K</span> &nbsp; <span>SiSTR0</span> &nbsp; <span>ChendoChap</span> &nbsp; <span>Abc</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+    function $(id) { return document.getElementById(id); }
+    function setStatus(txt, cls) {
+        var e = $("v-st");
+        if (e) { e.textContent = txt; e.className = cls || ""; }
+    }
+    function setCache(txt, cls) {
+        var e = $("v-cache");
+        if (e) { e.textContent = txt; e.className = cls || ""; }
+    }
+
+    var params = new URLSearchParams(location.search);
+    var SUPPORTED = {
+        1001: 1, 1100: 1, 1150: 1, 1152: 1, 1200: 1, 1202: 1,
+        1250: 1, 1252: 1, 1300: 1, 1302: 1, 1304: 1, 1350: 1,
+        1352: 1, 1400: 1, 1402: 1, 1404: 1
+    };
+
+    var key = null, fwnum = null;
+    var m = /PlayStation\s+4[\/ ](\d+)\.(\d+)/.exec(navigator.userAgent);
+    if (m) {
+        var ms = parseInt(m[2], 16).toString(16);
+        if (ms.length < 2) ms = "0" + ms;
+        key = m[1] + "." + ms;
+        fwnum = parseInt(m[1], 10) * 100 + parseInt(ms, 10);
+    }
+
+    var forced = params.get("force") === "1";
+    var supported = forced || (fwnum !== null && SUPPORTED[fwnum] === 1);
+    var fwNode = $("v-fw");
+    if (fwNode) fwNode.textContent = key || "Bukan PS4";
+
+    var modelRow = $("model-row");
+    var modelChoiceButtons = document.querySelectorAll(".model-choice");
+    var modelValues = ["fat", "slim", "pro"];
+    var selectedModel = "";
+    var proDmemCard = $("pro-dmem-card");
+    var isLaunching = false;
+
+    var savedModel = null;
+    try { savedModel = localStorage.getItem("b33-goldhen-console-model"); } catch (e) {}
+    var requestedModel = params.get("model");
+    if (modelValues.indexOf(requestedModel) !== -1) selectedModel = requestedModel;
+    else if (modelValues.indexOf(savedModel) !== -1) selectedModel = savedModel;
+
+    function updateModelUI() {
+        var is1404 = (key === "14.04" || forced);
+        modelRow.className = is1404 ? "model-row visible" : "model-row";
+        for (var i = 0; i < modelChoiceButtons.length; i++) {
+            var active = modelChoiceButtons[i].getAttribute("data-model") === selectedModel;
+            modelChoiceButtons[i].setAttribute("aria-pressed", active ? "true" : "false");
+        }
+        if (proDmemCard) {
+            proDmemCard.className = (is1404 && selectedModel === "pro") ? "pro-note visible" : "pro-note";
+        }
+    }
+
+    function go(payload) {
+        if (isLaunching) return;
+        isLaunching = true;
+        setStatus("Otomatis memuat GoldHEN...", "ok");
+        try { localStorage.removeItem("b33-goldhen-launch-status"); } catch (e) {}
+        var options = new URLSearchParams(location.search || location.hash.slice(1));
+        options.delete("launch");
+        if (payload) options.set("payload", payload);
+        var modelForLaunch = (key === "14.04" || forced) ? selectedModel : "";
+        if (modelForLaunch) options.set("model", modelForLaunch);
+        else options.delete("model");
+        var proDmemAuto = (payload === "goldhen" || payload === "hen") && (key === "14.04" || forced) && modelForLaunch === "pro";
+        if (proDmemAuto) {
+            options.set("pro_dmem_manual", "1");
+            options.set("pro_dmem_auto", "1");
+        } else {
+            options.delete("pro_dmem_manual");
+            options.delete("pro_dmem_auto");
+        }
+        options.set("log", "1");
+        options.set("launch", "1");
+        var query = options.toString();
+        setTimeout(function () {
+            location.replace("load.html" + (query ? "#" + query : ""));
+        }, 700);
+    }
+
+    for (var mc = 0; mc < modelChoiceButtons.length; mc++) {
+        modelChoiceButtons[mc].addEventListener("click", function () {
+            selectedModel = this.getAttribute("data-model");
+            try { localStorage.setItem("b33-goldhen-console-model", selectedModel); } catch (e) {}
+            updateModelUI();
+            if (supported) {
+                go("goldhen");
+            }
+        }, false);
+    }
+
+    function autoLaunchOrSetup(isSupported) {
+        var picker = $("picker");
+        var container = $("btn-container");
+        container.innerHTML = "";
+
+        if (!isSupported) {
+            picker.style.display = "block";
+            setStatus("FW Tidak Didukung (" + (key || "PC") + ")", "err");
+            var btnForce = document.createElement("button");
+            btnForce.className = "btn ghost";
+            btnForce.textContent = "Jalankan Paksa";
+            btnForce.onclick = function () { go("goldhen"); };
+            container.appendChild(btnForce);
+            btnForce.focus();
+            return;
+        }
+
+        // Sembunyikan pilihan GoldHEN & HEN
+        picker.style.display = "none";
+        updateModelUI();
+
+        var is1404 = (key === "14.04" || forced);
+        if (is1404 && !selectedModel) {
+            setStatus("Pilih tipe PS4 sekali saja", "warn");
+            if (modelChoiceButtons.length) modelChoiceButtons[0].focus();
+        } else {
+            go("goldhen");
+        }
+    }
+
+    var ac = window.applicationCache;
+    var cacheRevision = "63";
+    var cacheWasSaved = false;
+    try { cacheWasSaved = localStorage.getItem("b33-cache-revision") === cacheRevision; } catch (e) {}
+
+    function cacheReady() {
+        cacheWasSaved = true;
+        try { localStorage.setItem("b33-cache-revision", cacheRevision); } catch (e) {}
+        setCache("Siap Offline", "ok");
+        autoLaunchOrSetup(supported);
+    }
+    function cacheChecking() {
+        setCache(cacheWasSaved ? "Memeriksa update..." : "Menyimpan cache offline...", "warn");
+        if (!cacheWasSaved) $("picker").style.display = "none";
+    }
+    function cacheError() {
+        if (ac && ac.status === ac.IDLE) return cacheReady();
+        setCache("Offline / Error", "err");
+        autoLaunchOrSetup(supported);
+    }
+    function cacheUpdated() {
+        try {
+            ac.swapCache();
+            setCache("Cache diperbarui", "ok");
+            setTimeout(function () { location.reload(); }, 100);
+        } catch (e) {
+            location.reload();
+        }
+    }
+    function cacheDownloading() {
+        setCache("Mengunduh cache...", "warn");
+        if (!cacheWasSaved) $("picker").style.display = "none";
+    }
+
+    if (!ac) {
+        setCache("Tidak didukung", "err");
+        autoLaunchOrSetup(supported);
+    } else {
+        ac.addEventListener("checking", cacheChecking, false);
+        ac.addEventListener("downloading", cacheDownloading, false);
+        ac.addEventListener("progress", function (e) {
+            if (e && e.total) setCache("Cache " + Math.round(e.loaded / e.total * 100) + "%", "warn");
+        }, false);
+        ac.addEventListener("cached", cacheReady, false);
+        ac.addEventListener("noupdate", cacheReady, false);
+        ac.addEventListener("updateready", cacheUpdated, false);
+        ac.addEventListener("error", cacheError, false);
+        ac.addEventListener("obsolete", cacheError, false);
+        if      (ac.status === ac.UPDATEREADY)  cacheUpdated();
+        else if (ac.status === ac.DOWNLOADING)  cacheDownloading();
+        else if (ac.status === ac.CHECKING)    cacheChecking();
+        else if (!navigator.onLine || ac.status === ac.OBSOLETE) cacheError();
+        else if (ac.status === ac.IDLE) cacheReady();
+        else {
+            cacheChecking();
+            try { ac.update(); } catch (e) { cacheError(); }
+        }
+    }
+})();
+</script>
+</body>
+</html>

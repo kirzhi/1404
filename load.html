@@ -1,0 +1,217 @@
+﻿<!doctype html>
+<html lang="id" manifest="cache.appcache">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#070a10" />
+  <title>KIRZHI GAMES | Memuat GoldHEN 14.04</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #070a10 url('bg.jpg') no-repeat center center fixed; background-size: cover; font-family: "Segoe UI", Arial, sans-serif; color: #ffffff; -webkit-font-smoothing: antialiased; }
+    .overlay { position: fixed; inset: 0; background: radial-gradient(circle at center, rgba(5, 8, 15, 0.35) 25%, rgba(5, 8, 15, 0.85) 100%); display: flex; flex-direction: column; justify-content: space-between; padding: 26px 36px 20px; }
+    #brand { display: flex; justify-content: space-between; align-items: flex-start; width: 100%; position: relative; z-index: 30; }
+    .brand-left h1 { font-size: 24px; font-weight: 800; color: #ffd83b; letter-spacing: 0.5px; text-shadow: 0 2px 8px rgba(0,0,0,0.85); line-height: 1.2; }
+    .brand-left p { font-size: 22px; font-weight: 800; color: #00e5ff; letter-spacing: 0.5px; text-shadow: 0 2px 8px rgba(0,0,0,0.85); line-height: 1.2; }
+    .brand-sep { padding: 6px 12px; background: rgba(10, 14, 22, 0.85); border: 1px solid rgba(0, 229, 255, 0.35); border-radius: 4px; color: #00e5ff; font-size: 12px; font-weight: 700; letter-spacing: 0.8px; }
+
+    /* Kotak MOHON TUNGGU selalu di lapisan paling atas (z-index: 20) */
+    .center-stage { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(520px, calc(100% - 40px)); background: rgba(10, 15, 25, 0.92); border: 1px solid rgba(0, 229, 255, 0.45); border-radius: 12px; padding: 28px 24px; text-align: center; box-shadow: 0 12px 40px rgba(0,0,0,0.85); z-index: 20; display: block !important; }
+    #spin { width: 52px; height: 52px; margin: 0 auto 16px; border: 4px solid rgba(255,255,255,0.12); border-top-color: #00e5ff; border-radius: 50%; animation: spin 0.9s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #loader-hint { color: #ffd83b; font-size: 16px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; line-height: 1.6; }
+    #msg { display: none; color: #ff6b6b; font-size: 15px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; line-height: 1.6; }
+    #success { display: none; flex-direction: column; align-items: center; gap: 12px; }
+    #success-check { width: 64px; height: 64px; border-radius: 50%; background: #5dff8f; display: grid; place-items: center; box-shadow: 0 0 25px rgba(93, 255, 143, 0.4); }
+    #success-check svg { width: 34px; height: 34px; stroke: #050a12; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    #success-label { color: #5dff8f; font-size: 20px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; }
+    #success-sub { color: #cfd8e3; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+
+    /* Log tetap aktif untuk timing skrip, tapi dibuat transparan di belakang */
+    #wrap { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(760px, calc(100% - 32px)); padding: 20px; z-index: 1; opacity: 0; pointer-events: none; }
+    #result { display: none; }
+    #state, #out { display: none; }
+    body.log #wrap { display: block; opacity: 0; pointer-events: none; }
+    body.log #result { display: block; }
+    body.log #state { display: block; }
+    body.log #out { display: block; max-height: 55vh; overflow: auto; white-space: pre-wrap; }
+
+    body.done #spin, body.fail #spin, body.done #loader-hint, body.fail #loader-hint { display: none; }
+    body.done #success { display: flex; }
+    body.fail #msg { display: block; }
+    .bottom-bar { margin-top: auto; text-align: center; font-size: 12px; color: #cfd8e3; font-weight: 700; letter-spacing: 0.8px; text-shadow: 0 2px 6px rgba(0,0,0,0.9); position: relative; z-index: 30; }
+  </style>
+</head>
+<body>
+<div class="overlay">
+  <header id="brand">
+    <div class="brand-left">
+      <h1>WEBKIT HOST PS4 HEN</h1>
+      <p>KIRZHI GAMES</p>
+    </div>
+    <span class="brand-sep">KHUSUS FIRMWARE 10.01 SAMPAI 14.04</span>
+  </header>
+
+  <div class="center-stage">
+    <div id="spin" role="status" aria-label="Proses Jailbreak"></div>
+    <div id="loader-hint">MOHON TUNGGU PROSES JAILBREAK</div>
+    <div id="msg" role="alert">Gagal memuat! Silakan restart PS4 Anda</div>
+    <div id="success" role="status">
+      <div id="success-check" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,7" /></svg></div>
+      <div id="success-label">GoldHEN Berhasil Aktif</div>
+      <div id="success-sub">KIRZHI GAMES · PS4 SIAP DIGUNAKAN</div>
+    </div>
+  </div>
+
+  <div id="wrap">
+    <div id="result" role="status" aria-live="assertive"></div>
+    <div id="state"></div>
+    <div id="out"></div>
+  </div>
+
+  <div class="bottom-bar">KIRZHI GAMES PS4 HOST · KHUSUS FIRMWARE 10.01 SAMPAI 14.04</div>
+</div>
+
+<script>
+  var launchParams = new URLSearchParams(location.search || location.hash.slice(1));
+  if (launchParams.get("launch") !== "1") {
+    window.__B33_RETURN_HOME__ = true;
+    location.replace("./index.html");
+  } else {
+    launchParams.delete("launch");
+    var cleanLaunchQuery = launchParams.toString();
+    try {
+      history.replaceState(null, "", location.pathname + (location.search ? "?" : "#") + cleanLaunchQuery);
+    } catch (e) {}
+  }
+
+  var rawQuery = location.search || location.hash.slice(1);
+  var urlParams = new URLSearchParams(rawQuery);
+  var payload = urlParams.get("payload");
+  if (payload === "hen" || payload === "goldhen") window.selectedPayload = payload;
+
+  var launchRecovery = null;
+  try {
+    var storedLaunch = localStorage.getItem("b33-goldhen-launch-status");
+    if (storedLaunch) {
+      var parsedLaunch = JSON.parse(storedLaunch);
+      var launchAge = Date.now() - Number(parsedLaunch.time);
+      if ((parsedLaunch.state === "started" || parsedLaunch.state === "launching") && launchAge >= 0 && launchAge < 600000) {
+        launchRecovery = parsedLaunch;
+      }
+      localStorage.removeItem("b33-goldhen-launch-status");
+    }
+  } catch (e) {}
+
+  if (launchRecovery) {
+    window.__b33RecentLaunch = true;
+    document.body.className = "done";
+    var recoveredPayload = launchRecovery.payload === "hen" ? "HEN" : "GoldHEN";
+    document.getElementById("success-label").textContent =
+      launchRecovery.state === "started"
+        ? recoveredPayload + " Berhasil Aktif"
+        : "Memuat " + recoveredPayload + "...";
+    document.getElementById("success-sub").textContent =
+      "KIRZHI GAMES · " + recoveredPayload.toUpperCase() + " SIAP DIGUNAKAN";
+  }
+
+  var fwMatch = /PlayStation\s+4[\/ ](\d+)\.(\d+)/.exec(navigator.userAgent);
+  var proDmemManualExplicit = urlParams.get("pro_dmem_manual") === "1";
+  var proDmemManualAuto = urlParams.get("pro_dmem_auto") === "1";
+  var proDmemManualRequested = proDmemManualExplicit || proDmemManualAuto;
+  if (proDmemManualRequested) {
+    document.getElementById("loader-hint").textContent = "MOHON TUNGGU PROSES JAILBREAK";
+  }
+
+  if (fwMatch) {
+    var fwMinor = parseInt(fwMatch[2], 16).toString(16);
+    if (fwMinor.length < 2) fwMinor = "0" + fwMinor;
+    if (fwMatch[1] + "." + fwMinor === "14.04") {
+      var origParams = new URLSearchParams(rawQuery);
+      origParams.delete("webhook");
+      origParams.delete("webhook_ck");
+      var origQs = origParams.toString();
+      var origUrl = location.pathname + (origQs ? ((location.search ? "?" : "#") + origQs) : "");
+
+      var q1404 = new URLSearchParams(rawQuery);
+      q1404.delete("webhook");
+      q1404.delete("webhook_ck");
+      if (!q1404.has("h1")) q1404.set("h1", "1");
+      if (!q1404.has("repl")) q1404.set("repl", "1");
+      if (!q1404.has("verbose")) q1404.set("verbose", "1");
+      if (!q1404.has("slots")) q1404.set("slots", "5000000");
+      if (!q1404.has("primattempts"))
+        q1404.set("primattempts", q1404.get("model") === "pro" ? "4" : "3");
+      var qs1404 = q1404.toString();
+      window.__gr1404Query = qs1404;
+      try {
+        history.replaceState(null, "", location.pathname + (location.search ? "?" : "#") + qs1404);
+      } catch (e) {}
+      if (location.search.indexOf("slots=") < 0 && location.hash.indexOf("slots=") < 0) {
+        try { location.hash = qs1404; } catch (e) {}
+      }
+      window.__cleanBar = function () {
+        try { history.replaceState(null, "", origUrl); } catch (e) {}
+      };
+    }
+  }
+
+  function loaderError() {
+    document.body.className = "fail";
+    document.getElementById("msg").textContent = "File loader tidak ditemukan. Hubungkan Wi-Fi dan muat ulang index.html.";
+  }
+
+  if (!window.__B33_BLOCKED_COPY__ && !window.__b33RecentLaunch && !window.__B33_RETURN_HOME__) {
+    var jbModuleStarted = false;
+    function startJbModule() {
+      if (jbModuleStarted) return;
+      jbModuleStarted = true;
+      var jbModuleScript = document.createElement("script");
+      jbModuleScript.type = "module";
+      jbModuleScript.src = "./js/jb.js";
+      jbModuleScript.onerror = loaderError;
+      document.body.appendChild(jbModuleScript);
+    }
+    function reloadWithUpdatedCache() {
+      try {
+        window.applicationCache.swapCache();
+        location.reload();
+      } catch (e) {
+        startJbModule();
+      }
+    }
+    var loaderCache = window.applicationCache;
+    if (!loaderCache || !navigator.onLine) {
+      startJbModule();
+    } else {
+      loaderCache.addEventListener("updateready", reloadWithUpdatedCache, false);
+      loaderCache.addEventListener("cached", startJbModule, false);
+      loaderCache.addEventListener("noupdate", startJbModule, false);
+      loaderCache.addEventListener("error", startJbModule, false);
+      loaderCache.addEventListener("obsolete", startJbModule, false);
+loaderCache.addEventListener("checking", function () {
+document.getElementById("loader-hint").textContent = "MOHON TUNGGU PROSES JAILBREAK";
+}, false);
+loaderCache.addEventListener("downloading", function () {
+document.getElementById("loader-hint").textContent = "MOHON TUNGGU PROSES JAILBREAK";
+}, false);
+if (loaderCache.status === loaderCache.UPDATEREADY) {
+reloadWithUpdatedCache();
+} else if (loaderCache.status === loaderCache.CHECKING) {
+document.getElementById("loader-hint").textContent = "MOHON TUNGGU PROSES JAILBREAK";
+} else if (loaderCache.status === loaderCache.DOWNLOADING) {
+document.getElementById("loader-hint").textContent = "MOHON TUNGGU PROSES JAILBREAK";
+} else if (loaderCache.status === loaderCache.UNCACHED) {
+document.getElementById("loader-hint").textContent = "MOHON TUNGGU PROSES JAILBREAK";
+try { loaderCache.update(); } catch (e) { startJbModule(); }
+setTimeout(function () {
+if (!jbModuleStarted && loaderCache.status === loaderCache.UNCACHED) startJbModule();
+}, 8000);
+} else {
+document.getElementById("loader-hint").textContent = "MOHON TUNGGU PROSES JAILBREAK";
+startJbModule();
+}
+}
+}
+</script>
+</body>
+</html>
