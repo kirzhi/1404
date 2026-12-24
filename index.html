@@ -25,7 +25,6 @@
     position: absolute;
     top: 28px;
     left: 36px;
-    text-align: left;
     line-height: 1.1;
     z-index: 10;
   }
@@ -67,93 +66,53 @@
     left: 50%;
     transform: translateX(-50%);
     width: 92%;
-    max-width: 520px;
+    max-width: 540px;
     text-align: center;
     z-index: 10;
   }
   .panel-box {
-    background: rgba(9, 13, 22, 0.78);
-    border: 1px solid rgba(0, 229, 255, 0.35);
+    background: rgba(9, 13, 22, 0.82);
+    border: 1px solid rgba(0, 229, 255, 0.4);
     border-radius: 10px;
-    padding: 12px 16px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    padding: 14px 18px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85);
     margin-bottom: 10px;
   }
-  .status-line {
-    font-size: 13px;
-    font-weight: 600;
-    color: #cbd5e1;
-    margin-bottom: 10px;
+  #msgs {
+    font-size: 16px;
+    font-weight: 800;
+    color: #ffcc00;
+    letter-spacing: 0.5px;
   }
-  .ok { color: #4ade80; }
-  .warn { color: #facc15; }
-  .err { color: #f87171; }
   .model-row {
     display: none;
-    margin-bottom: 10px;
+    margin-top: 12px;
   }
   .model-row.visible {
     display: block;
   }
-  .model-lbl {
-    font-size: 11px;
-    color: #00e5ff;
-    font-weight: bold;
-    margin-bottom: 6px;
-    letter-spacing: 0.5px;
-  }
   .models {
     display: flex;
     justify-content: center;
-    gap: 8px;
+    gap: 10px;
   }
   .m-btn {
     flex: 1;
-    max-width: 110px;
-    height: 34px;
-    background: rgba(15, 23, 42, 0.9);
-    color: #e2e8f0;
-    border: 1px solid #475569;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: bold;
-    cursor: pointer;
-  }
-  .m-btn[aria-pressed="true"] {
-    border-color: #00e5ff;
-    background: rgba(0, 229, 255, 0.25);
-    color: #00e5ff;
-  }
-  .dmem-note {
-    display: none;
-    font-size: 11px;
-    color: #fde047;
-    margin-bottom: 8px;
-  }
-  .dmem-note.visible {
-    display: block;
-  }
-  .launch-btn {
-    width: 100%;
-    max-width: 340px;
-    height: 40px;
-    background: linear-gradient(90deg, #00e5ff, #38bdf8);
-    color: #090d16;
-    border: none;
+    max-width: 120px;
+    height: 38px;
+    background: rgba(0, 229, 255, 0.15);
+    color: #ffffff;
+    border: 2px solid #00e5ff;
     border-radius: 6px;
     font-size: 13px;
     font-weight: 800;
     cursor: pointer;
-    letter-spacing: 0.5px;
   }
-  .launch-btn:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-  }
-  .launch-btn.ghost {
-    background: rgba(15, 23, 42, 0.85);
-    border: 1px solid #64748b;
-    color: #ffffff;
+  .m-btn:hover, .m-btn:focus {
+    background: #00e5ff;
+    color: #090d16;
+    outline: 3px solid #ffffff;
+    outline-offset: 2px;
   }
   .fw-banner {
     font-size: 18px;
@@ -173,6 +132,9 @@
     font-weight: bold;
     margin: 0 4px;
   }
+  #wrap, #result, #state, #out, #spin, #loader-hint, #msg, #success {
+    display: none !important;
+  }
 </style>
 </head>
 <body>
@@ -188,41 +150,29 @@
 
 <div class="bottom-dock">
   <div class="panel-box">
-    <div class="status-line">
-      FW: <span id="v-fw">Mendeteksi...</span> |
-      Status: <span id="v-st">Memeriksa...</span> |
-      Cache: <span id="v-cache">—</span>
-    </div>
-
+    <div id="msgs">MEMERIKSA SISTEM PS4...</div>
     <div class="model-row" id="model-row">
-      <div class="model-lbl">PILIH MODEL PS4 (WAJIB UNTUK 14.04)</div>
       <div class="models">
-        <button class="m-btn" type="button" data-model="fat" aria-pressed="false">PS4 Fat</button>
-        <button class="m-btn" type="button" data-model="slim" aria-pressed="false">PS4 Slim</button>
-        <button class="m-btn" type="button" data-model="pro" aria-pressed="false">PS4 Pro</button>
+        <button class="m-btn" type="button" onclick="pilihModel('fat')" autofocus>PS4 FAT</button>
+        <button class="m-btn" type="button" onclick="pilihModel('slim')">PS4 SLIM</button>
+        <button class="m-btn" type="button" onclick="pilihModel('pro')">PS4 PRO</button>
       </div>
     </div>
-
-    <div class="dmem-note" id="pro-dmem-card">
-      Mode PS4 Pro 14.04 (DMEM): Jalankan setelah restart penuh tanpa game terbuka.
-    </div>
-
-    <div id="btn-container"></div>
   </div>
-
   <div class="fw-banner">UNTUK PS4 FIRMWARE 10.01 SAMPAI 14.04</div>
   <div class="kredit-bawah">
     SPECIAL THANKS : <span>B33</span> <span>Gamerz56K</span> <span>SiSTR0</span> <span>Kameleon</span> <span>Al-Azif</span> <span>ChendoChap</span> <span>TheFlow</span>
   </div>
 </div>
 
+<div id="wrap"><div id="result"></div><div id="state"></div><div id="out"></div></div>
+<div id="spin"></div><div id="loader-hint"></div><div id="msg"></div><div id="success"><div id="success-label"></div><div id="success-sub"></div></div>
+
 <script>
 (function () {
-  function $(id) { return document.getElementById(id); }
-  function set(id, txt, cls) {
-    var e = $(id);
-    if (e) { e.textContent = txt; e.className = cls || ""; }
-  }
+  var msgs = document.getElementById("msgs");
+  var modelRow = document.getElementById("model-row");
+  var launched = false;
 
   var SUPPORTED = {
     1001:1, 1100:1, 1150:1, 1152:1, 1200:1, 1202:1,
@@ -230,7 +180,6 @@
     1400:1, 1402:1, 1404:1
   };
 
-  var params = new URLSearchParams(location.search);
   var key = null, fwnum = null;
   var m = /PlayStation\s+4[\/ ](\d+)\.(\d+)/.exec(navigator.userAgent);
   if (m) {
@@ -240,113 +189,91 @@
     fwnum = parseInt(m[1], 10) * 100 + parseInt(ms, 10);
   }
 
-  var forced = params.get("force") === "1";
-  var supported = forced || (fwnum !== null && SUPPORTED[fwnum] === 1);
-  var is1404 = (key === "14.04" || params.get("fw") === "14.04") && supported;
+  var supported = (fwnum !== null && SUPPORTED[fwnum] === 1);
 
-  var modelRow = $("model-row");
-  var modelBtns = document.querySelectorAll(".m-btn");
-  var dmemBox = $("pro-dmem-card");
-  var selectedModel = "";
+  window.pilihModel = function (model) {
+    try { localStorage.setItem("kg-model", model); } catch (e) {}
+    mulaiJB(model);
+  };
 
-  try {
-    var sm = localStorage.getItem("kg-model");
-    if (["fat","slim","pro"].indexOf(sm) !== -1) selectedModel = sm;
-  } catch (e) {}
+  function mulaiJB(model) {
+    if (launched) return;
+    launched = true;
+    modelRow.className = "model-row";
+    msgs.textContent = "MOHON TUNGGU PROSES JAILBREAK...";
 
-  function renderModels() {
-    for (var i = 0; i < modelBtns.length; i++) {
-      modelBtns[i].setAttribute("aria-pressed", modelBtns[i].getAttribute("data-model") === selectedModel ? "true" : "false");
-    }
-  }
-
-  function updateUI() {
-    modelRow.className = is1404 ? "model-row visible" : "model-row";
-    dmemBox.className = (is1404 && selectedModel === "pro") ? "dmem-note visible" : "dmem-note";
-
-    var modelMissing = is1404 && !selectedModel;
-    var btns = $("btn-container").querySelectorAll("button");
-
-    if (supported) {
-      if (modelMissing) {
-        set("v-st", "Pilih Model PS4", "warn");
-      } else {
-        set("v-st", "Siap (GoldHEN 19.3)", "ok");
-      }
-    }
-
-    for (var i = 0; i < btns.length; i++) {
-      btns[i].disabled = modelMissing;
-    }
-  }
-
-  for (var j = 0; j < modelBtns.length; j++) {
-    modelBtns[j].addEventListener("click", function () {
-      selectedModel = this.getAttribute("data-model");
-      renderModels();
-      try { localStorage.setItem("kg-model", selectedModel); } catch (e) {}
-      updateUI();
-    }, false);
-  }
-  renderModels();
-
-  set("v-fw", key || "Bukan PS4", key ? "ok" : "err");
-  if (!supported) {
-    set("v-st", "FW Tidak Didukung (PC)", "err");
-  }
-
-  function go() {
-    set("v-st", "Memuat GoldHEN...", "warn");
+    window.selectedPayload = "goldhen";
     var opt = new URLSearchParams();
     opt.set("payload", "goldhen");
-    if (is1404 && selectedModel) {
-      opt.set("model", selectedModel);
-      if (selectedModel === "pro") {
+
+    if (key === "14.04") {
+      if (model) opt.set("model", model);
+      if (model === "pro") {
         opt.set("pro_dmem_manual", "1");
         opt.set("pro_dmem_auto", "1");
       }
+      opt.set("h1", "1");
+      opt.set("repl", "1");
+      opt.set("verbose", "1");
+      opt.set("slots", "5000000");
+      opt.set("primattempts", model === "pro" ? "4" : "3");
     }
-    opt.set("log", "1");
-    opt.set("launch", "1");
-    location.replace("load.html#" + opt.toString());
+
+    var qs = opt.toString();
+    window.__gr1404Query = qs;
+    try { history.replaceState(null, "", location.pathname + "#" + qs); } catch (e) {}
+    try { location.hash = qs; } catch (e) {}
+
+    var s = document.createElement("script");
+    s.type = "module";
+    s.src = "./js/jb.js";
+    s.onerror = function () {
+      msgs.textContent = "GAGAL MEMUAT EXPLOIT! HAPUS CACHE & MUAT ULANG BROWSER";
+    };
+    document.body.appendChild(s);
   }
 
-  function showButton() {
-    var container = $("btn-container");
-    container.innerHTML = "";
-    var btn = document.createElement("button");
-    if (!supported) {
-      btn.className = "launch-btn ghost";
-      btn.textContent = "JALANKAN PAKSA";
-    } else {
-      btn.className = "launch-btn";
-      btn.textContent = "AKTIFKAN GOLDHEN v2.4b19.3";
+  function cekSistem() {
+    if (!m) {
+      msgs.textContent = "KHUSUS PS4 FIRMWARE 10.01 SAMPAI 14.04";
+      return;
     }
-    btn.onclick = go;
-    container.appendChild(btn);
-    updateUI();
-    if (!btn.disabled) btn.focus();
+    if (!supported) {
+      msgs.textContent = "FIRMWARE TIDAK DIDUKUNG: " + key;
+      return;
+    }
+    if (key === "14.04") {
+      var saved = "";
+      try { saved = localStorage.getItem("kg-model") || ""; } catch (e) {}
+      if (["fat", "slim", "pro"].indexOf(saved) !== -1) {
+        mulaiJB(saved);
+      } else {
+        msgs.textContent = "PILIH MODEL PS4 ANDA (KHUSUS 14.04)";
+        modelRow.className = "model-row visible";
+      }
+    } else {
+      mulaiJB("");
+    }
   }
 
   var ac = window.applicationCache;
   if (!ac) {
-    set("v-cache", "Tidak didukung", "err");
-    showButton();
+    cekSistem();
   } else {
-    ac.addEventListener("checking", function () { set("v-cache", "Cek cache...", "warn"); }, false);
-    ac.addEventListener("downloading", function () { set("v-cache", "Unduh cache...", "warn"); }, false);
+    ac.addEventListener("checking", function () { msgs.textContent = "MEMERIKSA CACHE..."; }, false);
+    ac.addEventListener("downloading", function () { msgs.textContent = "MENGINSTAL CACHE OFFLINE..."; }, false);
     ac.addEventListener("progress", function (e) {
-      if (e && e.total) set("v-cache", Math.round(e.loaded / e.total * 100) + "%", "warn");
+      if (e && e.total) msgs.textContent = "MENGINSTAL CACHE: " + Math.round(e.loaded / e.total * 100) + "%";
     }, false);
-    ac.addEventListener("cached", function () { set("v-cache", "Siap Offline ✔", "ok"); showButton(); }, false);
-    ac.addEventListener("noupdate", function () { set("v-cache", "Siap Offline ✔", "ok"); showButton(); }, false);
+    ac.addEventListener("cached", function () { msgs.textContent = "CACHE TERSIMPAN ✔ · TUTUP & BUKA ULANG BROWSER"; }, false);
+    ac.addEventListener("noupdate", cekSistem, false);
     ac.addEventListener("updateready", function () {
       try { ac.swapCache(); } catch (e) {}
       location.reload();
     }, false);
-    ac.addEventListener("error", function () { set("v-cache", "Mode Online", "warn"); showButton(); }, false);
+    ac.addEventListener("error", cekSistem, false);
 
-    if (ac.status === ac.IDLE || ac.status === ac.UNCACHED) showButton();
+    if (ac.status === ac.IDLE || ac.status === ac.UNCACHED) cekSistem();
   }
 })();
 </script>

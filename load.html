@@ -2,58 +2,126 @@
 <html lang="id" manifest="cache.appcache">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="theme-color" content="#090d16" />
   <title>KIRZHI GAMES | GoldHEN v2.4b19.3 Loader</title>
   <style>
-    :root{color-scheme:dark;--bg:#090d16;--panel:#111827;--line:#26334d;--text:#f1f5f9;--muted:#94a3b8;--lime:#00e5ff;--gold:#ffcc00;--mono:"Courier New",Courier,monospace;--sans:"Segoe UI",Arial,sans-serif}
-    *{box-sizing:border-box}
-    html,body{min-height:100%;margin:0;background:var(--bg);color:var(--text);font:14px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
-    body{min-height:100vh;background:linear-gradient(rgba(9,13,22,0.72),rgba(9,13,22,0.85)),url('bg.jpg') center/cover no-repeat fixed}
-    #brand{height:68px;padding:0 clamp(20px,5vw,70px);display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.1);background:rgba(9,13,22,.82);font:12px var(--mono);letter-spacing:.12em;color:#cbd5e1;text-transform:uppercase}
-    #brand .brand-mark{width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(0,229,255,.65);border-radius:8px;color:var(--lime);font-weight:bold}
-    #brand b{color:var(--gold);font-weight:700}
-    #brand .brand-sep{margin-left:auto;color:#94a3b8;font-size:10px}
-    #spin{position:fixed;top:calc(50% + 13px);left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border:3px solid rgba(255,255,255,.12);border-top-color:var(--lime);border-radius:50%;animation:spin 1s linear infinite;box-shadow:0 0 24px rgba(0,229,255,.15)}
-    @keyframes spin{to{transform:rotate(360deg)}}
-    #loader-hint{position:fixed;top:calc(50% + 65px);left:50%;width:min(460px,calc(100% - 44px));transform:translateX(-50%);text-align:center;color:#e2e8f0;font:11px/1.8 var(--mono);letter-spacing:.06em;text-transform:uppercase;text-shadow:1px 1px 4px #000}
-    #msg{position:fixed;top:50%;left:0;right:0;transform:translateY(-50%);padding:0 26px;text-align:center;color:#f87171;font:12px/1.8 var(--mono);letter-spacing:.08em;text-transform:uppercase;display:none}
-    #success{position:fixed;inset:68px 0 0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:15px;text-align:center;padding:24px}
-    #success-check{width:68px;height:68px;border-radius:16px;background:var(--lime);display:grid;place-items:center;animation:popIn .42s cubic-bezier(.175,.885,.32,1.275) both;box-shadow:0 0 48px rgba(0,229,255,.25)}
-    #success-check svg{width:34px;height:34px;stroke:#090d16;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
-    #success-check svg polyline{stroke-dasharray:50;stroke-dashoffset:50;animation:drawCheck .35s ease .3s forwards}
-    #success-label{color:var(--lime);font-size:clamp(18px,3vw,24px);font-weight:800;letter-spacing:.1em;text-transform:uppercase;animation:fadeUp .4s ease .2s both}
-    #success-sub{color:#cbd5e1;font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase;animation:fadeUp .4s ease .35s both}
-    @keyframes popIn{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
-    @keyframes drawCheck{to{stroke-dashoffset:0}}
-    @keyframes fadeUp{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:translateY(0)}}
-    #wrap{display:none;max-width:980px;margin:0 auto;padding:24px}
-    #result{display:none;margin:0 0 14px;padding:13px 15px;border:1px solid var(--line);border-radius:6px;font:bold 11px/1.6 var(--mono);letter-spacing:.08em;text-align:center;text-transform:uppercase}
-    #result.ok{border-color:rgba(0,229,255,.5);background:rgba(0,229,255,.08);color:var(--lime)}
-    #result.bad{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.07);color:#fca5a5}
-    #state,#out{display:none}.ok{color:#4ade80}.bad{color:#f87171}.warn{color:var(--gold)}code{color:#fff;background:#1e293b;padding:2px 4px;border-radius:3px}
-    body.done #spin,body.fail #spin,body.done #loader-hint,body.fail #loader-hint{display:none}
-    body.done #success{display:flex}body.fail #msg{display:block}
-    body.log #spin,body.log #msg,body.log #success,body.log #loader-hint{display:none}
-    body.log #wrap{display:block;margin:34px auto;padding:24px;background:rgba(15,23,42,.92);border:1px solid var(--line);border-radius:10px;box-shadow:0 25px 70px rgba(0,0,0,.45)}
-    body.log #result{display:block}
-    body.log #state{display:block;margin:0 0 12px;color:var(--lime);font:bold 11px var(--mono);letter-spacing:.1em;text-transform:uppercase}
-    body.log #out{display:block;max-height:calc(100vh - 190px);overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#090d16;border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:15px;color:#cbd5e1;font:11px/1.6 var(--mono)}
-    @media(max-width:600px){#brand{height:60px;padding-inline:17px;font-size:10px}#brand .brand-sep{font-size:8px}body.log #wrap{margin:18px 12px;padding:16px}body.log #out{max-height:calc(100vh - 160px);font-size:10px}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important}}
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #090d16;
+      background-image: url('bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      position: relative;
+      color: #ffffff;
+    }
+    .judul-kiri {
+      position: absolute;
+      top: 30px;
+      left: 40px;
+      line-height: 1.1;
+      z-index: 10;
+    }
+    .judul-atas {
+      display: block;
+      font-size: 36px;
+      font-weight: 800;
+      color: #ffcc00;
+      text-shadow: 2px 2px 6px #000000;
+    }
+    .judul-bawah {
+      display: block;
+      font-size: 36px;
+      font-weight: 800;
+      color: #00e5ff;
+      text-shadow: 2px 2px 6px #000000;
+    }
+    .support-kanan {
+      position: absolute;
+      top: 35px;
+      right: 40px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #00e5ff;
+      text-shadow: 2px 2px 4px #000000;
+      z-index: 10;
+    }
+    .support-kanan a {
+      color: #ff1744;
+      text-decoration: none;
+      background: rgba(0, 0, 0, 0.65);
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid #ff1744;
+    }
+    #loader-hint, #msg, #success-label {
+      position: absolute;
+      bottom: 135px;
+      width: 100%;
+      text-align: center;
+      font-size: 28px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 8px #000000;
+      padding: 0 20px;
+      z-index: 10;
+    }
+    #msg { display: none; color: #ff3d00; }
+    #success { display: none; }
+    #success-label { color: #4ade80; }
+    .kredit-bawah {
+      position: absolute;
+      bottom: 25px;
+      width: 100%;
+      text-align: center;
+      font-size: 15px;
+      color: #b0bec5;
+      text-shadow: 1px 1px 4px #000000;
+      z-index: 10;
+    }
+    /* Sembunyikan total kotak log teknis bawaan jb.js */
+    #wrap, #result, #state, #out, #spin, #success-sub {
+      display: none !important;
+    }
+    body.done #loader-hint { display: none; }
+    body.done #success { display: block; }
+    body.fail #loader-hint { display: none; }
+    body.fail #msg { display: block; }
   </style>
 </head>
 <body>
-  <header id="brand"><span class="brand-mark" aria-hidden="true"><span>KG</span></span><span>KIRZHI <b>GAMES</b></span><span class="brand-sep">PS4 HEN · 10.01 — 14.04</span></header>
-  <div id="spin" role="status" aria-label="Loader berjalan"></div>
-  <div id="loader-hint">Memuat GoldHEN v2.4b19.3 · Jangan tutup atau muat ulang halaman</div>
-  <div id="msg" role="alert">Silakan restart konsol PS4 Anda</div>
-  <div id="success" role="status">
-    <div id="success-check" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,7" /></svg></div>
-    <div id="success-label">Aktivasi Selesai</div>
-    <div id="success-sub">KIRZHI GAMES · GOLDHEN V2.4B19.3 AKTIF</div>
+
+  <div class="judul-kiri">
+    <span class="judul-atas">WEBKIT HOST PS4 HEN</span>
+    <span class="judul-bawah">KIRZHI GAMES</span>
   </div>
-  <div id="wrap"><div id="result" role="status" aria-live="assertive"></div><div id="state"></div><div id="out"></div></div>
+
+  <div class="support-kanan">
+    SUBSCRIBE: <a href="https://youtube.com" target="_blank">KIRZHI GAMES YOUTUBE</a>
+  </div>
+
+  <div id="loader-hint">MOHON TUNGGU PROSES JAILBREAK...</div>
+  <div id="msg" role="alert">GAGAL! SILAKAN RESTART PS4 ANDA</div>
+  <div id="success" role="status">
+    <div id="success-label">GOLDHEN V2.4B19.3 BERHASIL AKTIF ✔</div>
+    <div id="success-sub"></div>
+  </div>
+
+  <div class="kredit-bawah">
+    SPECIAL THANKS : B33 · Gamerz56K · SiSTR0 · Kameleon · Al-Azif · ChendoChap · TheFlow
+  </div>
+
+  <!-- Elemen tersembunyi agar skrip jb.js berjalan normal tanpa error -->
+  <div id="wrap"><div id="result"></div><div id="state"></div><div id="out"></div></div>
+  <div id="spin"></div>
+
   <script>
       var launchParams = new URLSearchParams(location.search || location.hash.slice(1));
       if (launchParams.get("launch") !== "1") {
@@ -79,8 +147,7 @@
           + (location.search ? "?" : "#") + urlParams.toString());
       } catch (e) { }
       window.selectedPayload = payload;
-      var consoleModelLabels = { pro: "PS4 Pro", slim: "PS4 Slim", fat: "PS4 Fat" };
-      var consoleModel = consoleModelLabels[urlParams.get("model")] || "Tidak ditentukan";
+
       var launchRecovery = null;
       try {
         var storedLaunch = localStorage.getItem("b33-goldhen-launch-status");
@@ -97,26 +164,9 @@
       if (launchRecovery) {
         window.__kgRecentLaunch = true;
         document.body.className = "done";
-        var recoveredPayload = "GoldHEN 19.3";
-        document.getElementById("success-label").textContent =
-          launchRecovery.state === "started"
-            ? recoveredPayload + " berhasil dijalankan" : "Menjalankan " + recoveredPayload + "...";
-        document.getElementById("success-sub").textContent =
-          launchRecovery.state === "started"
-            ? "KIRZHI GAMES " + recoveredPayload.toUpperCase() + " · KONSOL SIAP"
-            : "KIRZHI GAMES " + recoveredPayload.toUpperCase() + " · BROWSER DIMUAT ULANG";
-      }
-      var fwMatch = /PlayStation\s+4[\/ ](\d+)\.(\d+)/.exec(navigator.userAgent);
-      var proDmemManualExplicit = urlParams.get("pro_dmem_manual") === "1";
-      var proDmemManualAuto = urlParams.get("pro_dmem_auto") === "1";
-      var proDmemManualRequested = proDmemManualExplicit || proDmemManualAuto;
-      if (proDmemManualRequested) {
-        document.getElementById("loader-hint").textContent =
-          proDmemManualAuto
-            ? "MEMUAT GOLDHEN 19.3 PRO · Jalur memori DMEM otomatis berjalan"
-            : "MODE DMEM PRO · Menyiapkan alokasi memori";
       }
 
+      var fwMatch = /PlayStation\s+4[\/ ](\d+)\.(\d+)/.exec(navigator.userAgent);
       if (fwMatch) {
         var fwMinor = parseInt(fwMatch[2], 16).toString(16);
         if (fwMinor.length < 2) fwMinor = "0" + fwMinor;
@@ -141,86 +191,65 @@
           try {
             history.replaceState(
               null,
-"",
-location.pathname + (location.search ? "?" : "#") + qs1404
-);
-} catch (e) {
-window.__gr1404ReplaceErr = String((e && e.message) || e);
-}
-if (location.search.indexOf("slots=") < 0 && location.hash.indexOf("slots=") < 0) {
-try { location.hash = qs1404; } catch (e) {}
-}
-window.__cleanBar = function () {
-try { history.replaceState(null, "", origUrl); } catch (e) {}
-};
-}
-}
-function loaderError() {
-document.body.className = "fail";
-var m = "File loader tidak ditemukan. Sambungkan Wi-Fi dan muat ulang index.html untuk memperbarui cache.";
-document.getElementById("msg").textContent = m;
-}
+              "",
+              location.pathname + (location.search ? "?" : "#") + qs1404
+            );
+          } catch (e) {}
+          if (location.search.indexOf("slots=") < 0 && location.hash.indexOf("slots=") < 0) {
+            try { location.hash = qs1404; } catch (e) {}
+          }
+          window.__cleanBar = function () {
+            try { history.replaceState(null, "", origUrl); } catch (e) {}
+          };
+        }
+      }
 
+      function loaderError() {
+        document.body.className = "fail";
+        document.getElementById("msg").textContent = "FILE LOADER HILANG! HAPUS CACHE & MUAT ULANG BROWSER...";
+      }
 
-if (!window.__kgRecentLaunch && !window.KG_RETURN_HOME) {
-var jbModuleStarted = false;
-function startJbModule() {
-if (jbModuleStarted) return;
-jbModuleStarted = true;
-var jbModuleScript = document.createElement("script");
-jbModuleScript.type = "module";
-jbModuleScript.src = "./js/jb.js";
-jbModuleScript.onerror = loaderError;
-document.body.appendChild(jbModuleScript);
-}
-function reloadWithUpdatedCache() {
-try {
-window.applicationCache.swapCache();
-location.reload();
-} catch (e) {
-startJbModule();
-}
-}
-var loaderCache = window.applicationCache;
-if (!loaderCache || !navigator.onLine) {
-startJbModule();
-} else {
-loaderCache.addEventListener("updateready", reloadWithUpdatedCache, false);
-loaderCache.addEventListener("cached", startJbModule, false);
-loaderCache.addEventListener("noupdate", startJbModule, false);
-loaderCache.addEventListener("error", startJbModule, false);
-loaderCache.addEventListener("obsolete", startJbModule, false);
-loaderCache.addEventListener("checking", function () {
-document.getElementById("loader-hint").textContent =
-"Memeriksa pembaruan cache offline · mohon tunggu";
-}, false);
-loaderCache.addEventListener("downloading", function () {
-document.getElementById("loader-hint").textContent =
-"Mengunduh pembaruan cache offline · mohon tunggu";
-}, false);
-if (loaderCache.status === loaderCache.UPDATEREADY) {
-reloadWithUpdatedCache();
-} else if (loaderCache.status === loaderCache.CHECKING) {
-document.getElementById("loader-hint").textContent =
-"Memeriksa pembaruan cache offline · mohon tunggu";
-} else if (loaderCache.status === loaderCache.DOWNLOADING) {
-document.getElementById("loader-hint").textContent =
-"Mengunduh pembaruan cache offline · mohon tunggu";
-} else if (loaderCache.status === loaderCache.UNCACHED) {
-document.getElementById("loader-hint").textContent =
-"Menyimpan cache offline awal · mohon tunggu";
-try { loaderCache.update(); } catch (e) { startJbModule(); }
-setTimeout(function () {
-if (!jbModuleStarted && loaderCache.status === loaderCache.UNCACHED)
-startJbModule();
-}, 8000);
-} else {
-document.getElementById("loader-hint").textContent =
-"Cache tersimpan · menjalankan loader";
-startJbModule();
-}
-}
-}
-    </script>
-  </body>
+      if (!window.__kgRecentLaunch && !window.__KG_RETURN_HOME__) {
+        var jbModuleStarted = false;
+        function startJbModule() {
+          if (jbModuleStarted) return;
+          jbModuleStarted = true;
+          var jbModuleScript = document.createElement("script");
+          jbModuleScript.type = "module";
+          jbModuleScript.src = "./js/jb.js";
+          jbModuleScript.onerror = loaderError;
+          document.body.appendChild(jbModuleScript);
+        }
+        function reloadWithUpdatedCache() {
+          try {
+            window.applicationCache.swapCache();
+            location.reload();
+          } catch (e) {
+            startJbModule();
+          }
+        }
+        var loaderCache = window.applicationCache;
+        if (!loaderCache || !navigator.onLine) {
+          startJbModule();
+        } else {
+          loaderCache.addEventListener("updateready", reloadWithUpdatedCache, false);
+          loaderCache.addEventListener("cached", startJbModule, false);
+          loaderCache.addEventListener("noupdate", startJbModule, false);
+          loaderCache.addEventListener("error", startJbModule, false);
+          loaderCache.addEventListener("obsolete", startJbModule, false);
+          if (loaderCache.status === loaderCache.UPDATEREADY) {
+            reloadWithUpdatedCache();
+          } else if (loaderCache.status === loaderCache.UNCACHED) {
+            try { loaderCache.update(); } catch (e) { startJbModule(); }
+            setTimeout(function () {
+              if (!jbModuleStarted && loaderCache.status === loaderCache.UNCACHED)
+                startJbModule();
+            }, 8000);
+          } else {
+            startJbModule();
+          }
+        }
+      }
+  </script>
+</body>
 </html>
